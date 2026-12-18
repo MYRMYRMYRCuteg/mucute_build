@@ -3,6 +3,8 @@ package com.radiantbyte.novaclient.game
 import android.content.Context
 import android.util.Log
 import com.google.gson.JsonParser
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 /**
  * 网易账号管理器

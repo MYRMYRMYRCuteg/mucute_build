@@ -14,7 +14,7 @@ import java.util.Random
 object ServerPing {
     private const val ID_UNCONNECTED_PING = 0x01
     private const val ID_UNCONNECTED_PONG = 0x1C
-    private const val MAGIC = byteArrayOf(
+    private val MAGIC = byteArrayOf(
         0x00, 0xFF.toByte(), 0xFF.toByte(), 0x00, 0xFE.toByte(), 0xFE.toByte(), 0xFE.toByte(), 0xFE.toByte(),
         0xFD.toByte(), 0xFD.toByte(), 0xFD.toByte(), 0xFD.toByte(),
         0x12, 0x34, 0x56, 0x78
