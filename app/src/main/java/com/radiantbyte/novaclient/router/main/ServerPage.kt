@@ -89,7 +89,7 @@ fun ServerPageContent() {
 
         val context = LocalContext.current
         var bujidaoOnline by remember { mutableStateOf<Int?>(null) }
-        var neteaseEnabled by remember { mutableStateOf(NeteaseAccountManager.shouldUseNetease()) }
+        val neteaseEnabled = NeteaseAccountManager.shouldUseNetease()
 
         LaunchedEffect(neteaseEnabled) {
             if (!neteaseEnabled) return@LaunchedEffect
@@ -151,18 +151,19 @@ fun ServerPageContent() {
                                             serverPort = BUJIDAO_PORT
                                         )
                                     )
-                                    Services.toggle(
-                                        context,
-                                        mainScreenViewModel.captureModeModel.value.copy(
-                                            serverHostName = BUJIDAO_HOST,
-                                            serverPort = BUJIDAO_PORT
+                                    if (!Services.isActive) {
+                                        Services.toggle(
+                                            context,
+                                            mainScreenViewModel.captureModeModel.value.copy(
+                                                serverHostName = BUJIDAO_HOST,
+                                                serverPort = BUJIDAO_PORT
+                                            )
                                         )
-                                    )
-                                    val pkg = mainScreenViewModel.selectedGame.value
-                                    if (pkg != null) {
-                                        context.packageManager.getLaunchIntentForPackage(pkg)?.let {
-                                            context.startActivity(it)
-                                        }
+                                    }
+                                    val pkg = mainScreenViewModel.selectedGame.value ?: "com.mojang.minecraftpe"
+                                    context.packageManager.getLaunchIntentForPackage(pkg)?.let {
+                                        it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                        context.startActivity(it)
                                     }
                                 },
                             shape = MaterialTheme.shapes.medium

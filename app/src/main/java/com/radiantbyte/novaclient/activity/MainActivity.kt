@@ -22,6 +22,7 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("BatteryLife")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.radiantbyte.novaclient.game.NeteaseAccountManager.init(this)
         enableEdgeToEdge()
         setupImmersiveMode()
         checkBatteryOptimizations()

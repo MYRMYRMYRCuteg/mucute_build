@@ -33,6 +33,8 @@ object ServerPing {
             out.write(ID_UNCONNECTED_PING)
             val time = System.currentTimeMillis()
             out.write(byteArrayOf(
+                (time ushr 56).toByte(), (time ushr 48).toByte(),
+                (time ushr 40).toByte(), (time ushr 32).toByte(),
                 (time ushr 24).toByte(), (time ushr 16).toByte(),
                 (time ushr 8).toByte(), time.toByte()
             ))

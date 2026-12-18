@@ -24,9 +24,9 @@ object NeteaseAccountManager {
         private set
     var nickname: String? = null
         private set
-    var enabled: Boolean = false
+    var enabled: Boolean by androidx.compose.runtime.mutableStateOf(false)
         private set
-    var isValid: Boolean = false
+    var isValid: Boolean by androidx.compose.runtime.mutableStateOf(false)
         private set
 
     fun init(context: Context) {
